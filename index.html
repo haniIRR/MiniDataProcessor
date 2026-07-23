@@ -2,9 +2,127 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>Mini Data Processor</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
   </head>
-  <body></body>
+
+  <body class="bg-gray-100 min-h-screen">
+    <div class="max-w-6xl mx-auto p-8">
+      <!-- Header -->
+      <header class="mb-8">
+        <h1 class="text-4xl font-bold">Mini Data Processor</h1>
+
+        <p class="text-gray-500 mt-2">
+          Practice Iterators, Generators and Web Workers
+        </p>
+      </header>
+
+      <!-- Control Panel -->
+      <section class="bg-white rounded-xl shadow p-6 mb-6">
+        <h2 class="text-2xl font-semibold mb-4">Control Panel</h2>
+
+        <div class="flex flex-wrap gap-4">
+          <button
+            id="generateUsers"
+            class="bg-blue-600 text-white px-5 py-2 rounded-lg"
+          >
+            Generate Users
+          </button>
+
+          <button
+            id="iteratorDemo"
+            class="bg-green-600 text-white px-5 py-2 rounded-lg"
+          >
+            Iterator Demo
+          </button>
+
+          <button
+            id="generatorDemo"
+            class="bg-purple-600 text-white px-5 py-2 rounded-lg"
+          >
+            Generator Demo
+          </button>
+
+          <button
+            id="workerDemo"
+            class="bg-red-600 text-white px-5 py-2 rounded-lg"
+          >
+            Run Worker
+          </button>
+        </div>
+      </section>
+
+      <!-- Statistics -->
+      <section class="grid md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+        <div class="bg-white rounded-xl shadow p-4">
+          <h3 class="font-semibold">Total Users</h3>
+          <p id="totalUsers" class="text-3xl mt-3">0</p>
+        </div>
+
+        <div class="bg-white rounded-xl shadow p-4">
+          <h3 class="font-semibold">Average Score</h3>
+          <p id="averageScore" class="text-3xl mt-3">0</p>
+        </div>
+
+        <div class="bg-white rounded-xl shadow p-4">
+          <h3 class="font-semibold">Highest Score</h3>
+          <p id="highestScore" class="text-3xl mt-3">0</p>
+        </div>
+
+        <div class="bg-white rounded-xl shadow p-4">
+          <h3 class="font-semibold">Lowest Score</h3>
+          <p id="lowestScore" class="text-3xl mt-3">0</p>
+        </div>
+
+        <div class="bg-white rounded-xl shadow p-4">
+          <h3 class="font-semibold">Passed Users</h3>
+          <p id="passedUsers" class="text-3xl mt-3">0</p>
+        </div>
+
+        <div class="bg-white rounded-xl shadow p-4">
+          <h3 class="font-semibold">Failed Users</h3>
+          <p id="failedUsers" class="text-3xl mt-3">0</p>
+        </div>
+      </section>
+
+      <!-- Console -->
+      <section class="bg-white rounded-xl shadow p-6 mb-6">
+        <h2 class="text-2xl font-semibold mb-4">Console</h2>
+
+        <div
+          id="consoleOutput"
+          class="bg-gray-900 text-green-400 rounded-lg p-4 h-64 overflow-auto font-mono text-sm"
+        ></div>
+      </section>
+
+      <!-- Users Preview -->
+      <section class="bg-white rounded-xl shadow p-6">
+        <h2 class="text-2xl font-semibold mb-4">Users Preview</h2>
+
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b">
+              <th class="py-2">ID</th>
+
+              <th>Name</th>
+
+              <th>Age</th>
+
+              <th>Score</th>
+            </tr>
+          </thead>
+
+          <tbody id="usersTable">
+            <!-- <td></td>
+            <td></td>
+            <td></td> -->
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
 </html>
