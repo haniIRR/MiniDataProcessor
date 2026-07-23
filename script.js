@@ -1,31 +1,24 @@
+const worker = new Worker("worker.js");
+
 var generateUsers = document.getElementById("generateUsers");
 
 generateUsers.addEventListener("click", GenerateUser);
 let users = [];
+let userGen;
 function GenerateUser() {
-  for (let index = 0; index < 1000; index++) {
-    var rand = Math.floor(Math.random(0) * 20);
-    var obj = {
-      id: index,
-      name: "name" + index,
-      age: 18,
-      score: rand,
-      department: "Computer Science",
-      city: "Tehran",
-      status: rand < 10 ? "passed" : "reject",
-    };
-    users.push(obj);
-  }
-
-  CreateTableUsers();
+  worker.postMessage("create");
 }
+worker.onmessage = function (m) {
+  users = m.data;
+  CreateTableUsers();
 
-var fragmen = document.createDocumentFragment();
-function CreateTableUsers(n) {
+  userGen = userGenerator(users);
+};
+function CreateTableUsers() {
+  var fragmen = document.createDocumentFragment();
+
   var usersTable = document.getElementById("usersTable");
-  for (let index = 0; index < n; index++) {
-    const element = array[index];
-  }
+
   users.forEach((a) => {
     var row = document.createElement("tr");
     row.innerHTML = `<td>${a.name}</td>
@@ -52,16 +45,28 @@ window.addEventListener("load", function () {
   //   const a = iterator(users)[Symbol.iterator]();
   const a = userGenerator(users);
   setInterval(() => {
-    const result = a.next();
+    if (!userGen) return;
+
+    const result = userGen.next();
 
     if (!result.done) {
       const data = result.value;
 
       d.innerHTML = `${data.name} ${data.score} ${data.status}`;
     }
-    // var data = a.next().value;
-    // d.innerHTML = `${data.name} ${data.score}  ${data.status}`;
   }, 500);
+
+  //   setInterval(() => {
+  //     const result = a.next();
+
+  //     if (!result.done) {
+  //       const data = result.value;
+
+  //       d.innerHTML = `${data.name} ${data.score} ${data.status}`;
+  //     }
+  //     // var data = a.next().value;
+  //     // d.innerHTML = `${data.name} ${data.score}  ${data.status}`;
+  //   }, 500);
 });
 
 function* userGenerator(users) {
